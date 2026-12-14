@@ -57,27 +57,27 @@ include __DIR__ . '/../../src/header.php';
     <section class="sf-metric-grid" aria-label="Business summary">
       <article class="sf-metric-card">
         <div class="sf-metric-top"><span class="sf-metric-label">Active customers</span><span class="sf-metric-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
-        <strong><?= number_format($total_cust) ?></strong><span class="sf-metric-foot">Active customer profiles</span>
+        <strong data-counter="<?= $total_cust ?>"><?= number_format($total_cust) ?></strong><span class="sf-metric-foot">Active customer profiles</span>
       </article>
       <article class="sf-metric-card">
         <div class="sf-metric-top"><span class="sf-metric-label">Active subscribers</span><span class="sf-metric-icon cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M8.5 16.03a6 6 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/></svg></span></div>
-        <strong><?= number_format($active_acc) ?></strong><span class="sf-metric-foot">Accounts with active service</span>
+        <strong data-counter="<?= $active_acc ?>"><?= number_format($active_acc) ?></strong><span class="sf-metric-foot">Accounts with active service</span>
       </article>
       <article class="sf-metric-card">
         <div class="sf-metric-top"><span class="sf-metric-label">Pending applications</span><span class="sf-metric-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span></div>
-        <strong><?= number_format($pending_acc) ?></strong><a class="sf-metric-link" href="/SPEEDFAST/modules/accounts/applications.php">Review applications <span aria-hidden="true">→</span></a><?php if ($approved_awaiting > 0): ?><span class="sf-metric-foot"><?= number_format($approved_awaiting) ?> approved, awaiting activation</span><?php endif; ?>
+        <strong data-counter="<?= $pending_acc ?>"><?= number_format($pending_acc) ?></strong><a class="sf-metric-link" href="/SPEEDFAST/modules/accounts/applications.php">Review applications <span aria-hidden="true">→</span></a><?php if ($approved_awaiting > 0): ?><span class="sf-metric-foot"><?= number_format($approved_awaiting) ?> approved, awaiting activation</span><?php endif; ?>
       </article>
       <article class="sf-metric-card">
         <div class="sf-metric-top"><span class="sf-metric-label">Overdue bills</span><span class="sf-metric-icon rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span></div>
-        <strong><?= number_format($overdue_count) ?></strong><span class="sf-metric-foot">Bills beyond their due date</span>
+        <strong data-counter="<?= $overdue_count ?>"><?= number_format($overdue_count) ?></strong><span class="sf-metric-foot">Bills beyond their due date</span>
       </article>
       <article class="sf-metric-card">
         <div class="sf-metric-top"><span class="sf-metric-label">Outstanding balance</span><span class="sf-metric-icon rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span></div>
-        <strong class="sf-metric-money">₱<?= number_format($total_unpaid_amount, 2) ?></strong><span class="sf-metric-foot"><?= number_format($unpaid_count) ?> unpaid or partially paid bills</span>
+        <strong class="sf-metric-money" data-counter="<?= (float) $total_unpaid_amount ?>" data-counter-prefix="₱" data-counter-decimals="2">₱<?= number_format($total_unpaid_amount, 2) ?></strong><span class="sf-metric-foot"><?= number_format($unpaid_count) ?> unpaid or partially paid bills</span>
       </article>
       <article class="sf-metric-card sf-metric-highlight">
         <div class="sf-metric-top"><span class="sf-metric-label">Collected today</span><span class="sf-metric-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
-        <strong class="sf-metric-money">₱<?= number_format($collections, 2) ?></strong><span class="sf-metric-foot">Payments recorded today</span>
+        <strong class="sf-metric-money" data-counter="<?= (float) $collections ?>" data-counter-prefix="₱" data-counter-decimals="2">₱<?= number_format($collections, 2) ?></strong><span class="sf-metric-foot">Payments recorded today</span>
       </article>
     </section>
 
