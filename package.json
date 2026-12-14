@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/output.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/output.css --minify"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.1",
+    "flowbite": "^4.0.1",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "daisyui": "^5.5.19"
+  }
+}

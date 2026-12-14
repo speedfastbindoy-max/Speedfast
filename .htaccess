@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# RaySirPay / SPEEDFAST
+# ---------------------------------------------------------------------------
+Options -Indexes
+
+# Block direct web access to sensitive local files and folders.
+<FilesMatch "(?i)^(\.env.*|env\.txt|package(-lock)?\.json|composer\.(json|lock)|opencode\.json|test_mail\.php)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "(?i)\.(sql|md|log|ini|bak|old)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # These directories are application internals, local tooling, or runtime data.
+  # Block direct HTTP access even if a file's extension is otherwise servable.
+  RewriteRule ^(?:node_modules|vendor|\.git|\.claude|\.codex|\.gemini|\.opencode|\.agents|\.playwright-mcp|audit|app|config|memory|src|storage)(?:/|$) - [F,L,NC]
+</IfModule>
+
+# Serve security headers as real HTTP headers. Meta-tag CSP cannot enforce
+# frame-ancestors, and X-Frame-Options is ignored when set through a meta tag.
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-XSS-Protection "0"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  # HSTS is sent only when the request is already served over HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# Cache versioned static assets. PHP pages always revalidate.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>

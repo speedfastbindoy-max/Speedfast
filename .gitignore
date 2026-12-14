@@ -1,0 +1,37 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# QA artifacts, local AI tooling, and private notes
+/audit/
+/.playwright-mcp/
+/.agents/
+/.claude/
+/.codex/
+/.gemini/
+/.opencode/
+/memory/
+/opencode.json
+
+# Runtime data
+/storage/backups/*
+!/storage/backups/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+
+# Local artifacts and diagnostics
+*.log
+*.bak
+*.old
+.DS_Store
+Thumbs.db
+home-desktop.png
+test_mail.php
+database_diagnostics.sql

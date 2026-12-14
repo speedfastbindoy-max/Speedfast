@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Scan the server-rendered templates and shared JavaScript for utility classes. */
+@source "../**/*.php";
+@source "../assets/js/**/*.js";
