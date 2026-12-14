@@ -210,6 +210,5 @@ CREATE TABLE IF NOT EXISTS application_notifications (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 INSERT IGNORE INTO services (service_id, service_name, monthly_rate, description) VALUES
-  (1, 'Postpaid Plan 700', 700.00, 'For browsing, messaging, and daily essentials.'),
   (2, 'Fiber Internet 900', 900.00, 'For busy homes, online learning, and streaming.'),
   (3, 'Postpaid Plan 1100', 1100.00, 'For households with more connected devices.');

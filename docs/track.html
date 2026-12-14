@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b16">
+<meta name="description" content="Check the review status of your SpeedFast Bindoy internet service application.">
+<title>Track your application | RaySirPay</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="RaySirPay home">
+    <span class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 5.8 13h5.1l-.5 8.5L18.5 10h-5.2l-.1-7.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></span>
+    <span class="brand-copy"><span class="brand-name">RaySirPay</span><span class="brand-sub">SpeedFast Bindoy</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNav" data-nav-toggle>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="nav" id="siteNav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#plans">Internet plans</a>
+    <a href="track.html" aria-current="page">Track application</a>
+    <a class="cta" href="apply.html">Get Connected ↗</a>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:640px;margin:0 auto 28px">
+      <span class="eyebrow">Application tracking</span>
+      <h1>Check your application status.</h1>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Enter the reference number from your application and the email address you registered with.</p>
+    </div>
+
+    <section class="panel track-card rv" aria-labelledby="track-heading">
+      <span class="eyebrow">Secure access</span>
+      <h2 id="track-heading">Application reference</h2>
+      <p class="sub">Both details must match the application on record.</p>
+
+      <div class="alert error" id="trackNotFound" role="alert" hidden>
+        <span aria-hidden="true">!</span> No application was found on this device for that reference and email. If you applied from another phone or browser, please contact us at <a href="mailto:speedfastbindoy@gmail.com">speedfastbindoy@gmail.com</a> or 09929587735 with your reference number.
+      </div>
+
+      <form id="trackForm">
+        <div class="f-grid">
+          <div class="field full">
+            <label for="reference">Application reference</label>
+            <input type="text" id="reference" name="reference" placeholder="ACC-2026-00000" maxlength="50" autocomplete="off" required>
+            <span class="hint">Example: ACC-2026-37015. It was shown after you submitted your application.</span>
+          </div>
+          <div class="field full">
+            <label for="track_email">Registered email address</label>
+            <input type="email" id="track_email" name="email" placeholder="name@email.com" maxlength="100" autocomplete="email" required>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" style="margin-top:20px">View application status</button>
+      </form>
+
+      <div id="trackResult" hidden role="status" aria-live="polite" style="margin-top:22px">
+        <span class="status-chip">Received — awaiting administrator review</span>
+        <div class="meta">
+          <div><span>Reference</span><strong data-ref>ACC-2026-00000</strong></div>
+          <div><span>Applicant</span><strong data-name>—</strong></div>
+          <div><span>Selected plan</span><strong data-plan>—</strong></div>
+          <div><span>Submitted</span><strong data-submitted>—</strong></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:16px 0 0">Our team will review your application and contact you by email or phone about the next steps. Approval alone does not start the service — activation happens only after installation is complete. Need help? Email <a href="mailto:speedfastbindoy@gmail.com">speedfastbindoy@gmail.com</a> or call 09929587735 (Mon–Sat, 8:00 AM–5:00 PM).</p>
+      </div>
+
+      <p class="hint" style="margin-top:20px">This static page can only show applications submitted from this browser. Applications recorded directly with the SpeedFast office are confirmed by email and phone.</p>
+      <p style="font-size:12px;color:var(--muted)">New here? <a href="apply.html">Apply for service →</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div>
+      <a class="ftr-brand" href="index.html" aria-label="RaySirPay home">
+        <span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 5.8 13h5.1l-.5 8.5L18.5 10h-5.2l-.1-7.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">RaySirPay</span><span class="brand-sub">SpeedFast Bindoy</span></span>
+      </a>
+      <p class="ftr-about">A simpler way to manage internet subscriptions, monthly billing, and payment records.</p>
+      <div class="ftr-contact">
+        <a href="mailto:speedfastbindoy@gmail.com">speedfastbindoy@gmail.com</a>
+        <a href="tel:+639929587735">09929587735</a>
+        <span>Monday to Saturday, 8:00 AM - 5:00 PM</span>
+      </div>
+    </div>
+    <nav aria-label="Footer: explore">
+      <h3>Explore</h3>
+      <a href="index.html#plans">Internet plans</a>
+      <a href="track.html">Track application</a>
+      <a href="index.html#how">How it works</a>
+    </nav>
+    <nav aria-label="Footer: account">
+      <h3>Account</h3>
+      <a href="apply.html">Apply for service</a>
+      <a href="track.html">Track application</a>
+      <a href="mailto:speedfastbindoy@gmail.com">Contact us</a>
+    </nav>
+  </div>
+  <div class="ftr-bottom">
+    <span>© 2026 SpeedFast Bindoy. All rights reserved.</span>
+    <span>Reliable connection. Clear transactions.</span>
+  </div>
+</footer>
+</body>
+</html>

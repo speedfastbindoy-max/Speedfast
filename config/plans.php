@@ -14,13 +14,11 @@ if (!function_exists('load_service_plans')) {
             return $plans;
         }
 
+        // Only the ₱900 and ₱1,100 plans are offered to new applicants.
+        // The retired ₱700 service row is kept in the database (without
+        // being offered here) so existing accounts and billing history
+        // remain intact.
         $fallback = [
-            [
-                'service_id' => 1,
-                'name' => 'Everyday',
-                'rate' => 700.00,
-                'description' => 'For browsing, messaging, and daily essentials.',
-            ],
             [
                 'service_id' => 2,
                 'name' => 'Connected',
@@ -53,7 +51,7 @@ if (!function_exists('load_service_plans')) {
             $conn->options(MYSQLI_OPT_CONNECT_TIMEOUT, 2);
             $conn->real_connect($host, $user, $pass, $name);
             $conn->set_charset('utf8mb4');
-            $result = $conn->query('SELECT service_id, service_name, monthly_rate, description FROM services ORDER BY monthly_rate ASC, service_id ASC');
+            $result = $conn->query('SELECT service_id, service_name, monthly_rate, description FROM services WHERE monthly_rate <> 700 ORDER BY monthly_rate ASC, service_id ASC');
             $rows = [];
             while ($row = $result->fetch_assoc()) {
                 $rate = (float) $row['monthly_rate'];

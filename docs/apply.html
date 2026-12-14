@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b16">
+<meta name="description" content="Apply for fiber internet service from SpeedFast Bindoy. Choose a monthly plan and send your details online.">
+<title>Apply for fiber internet | RaySirPay</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="RaySirPay home">
+    <span class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 5.8 13h5.1l-.5 8.5L18.5 10h-5.2l-.1-7.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></span>
+    <span class="brand-copy"><span class="brand-name">RaySirPay</span><span class="brand-sub">SpeedFast Bindoy</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNav" data-nav-toggle>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="nav" id="siteNav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#plans">Internet plans</a>
+    <a href="track.html">Track application</a>
+    <a class="cta" href="apply.html" aria-current="page">Get Connected ↗</a>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <div class="apply-grid">
+      <aside class="intro-card rv">
+        <span class="eyebrow">Service application</span>
+        <h2>Get connected with SpeedFast.</h2>
+        <p>Tell us where you need service and which monthly plan fits your household. Our team will review your application and follow up with the next steps.</p>
+        <ul>
+          <li><b aria-hidden="true">✓</b> A straightforward online application</li>
+          <li><b aria-hidden="true">✓</b> Clear monthly plan pricing</li>
+          <li><b aria-hidden="true">✓</b> Email updates after administrator review</li>
+          <li><b aria-hidden="true">✓</b> Online status tracking with your reference number</li>
+        </ul>
+        <div class="intro-note">
+          <strong>Submitting this form does not activate your internet service.</strong>
+          <p>An administrator must review your application first. If approved, our team will contact you to schedule installation. Service activation happens only after installation is complete.</p>
+        </div>
+        <p style="margin-top:18px;font-size:12px;color:#93a9c8">Already submitted an application? <a style="color:#cfe0ff;font-weight:700" href="track.html">Track its status here</a>. For help, contact <a style="color:#cfe0ff;font-weight:700" href="mailto:speedfastbindoy@gmail.com">speedfastbindoy@gmail.com</a> or 09929587735.</p>
+      </aside>
+
+      <section class="panel rv" aria-labelledby="application-heading">
+        <span class="eyebrow">Your details</span>
+        <h2 id="application-heading">Application form</h2>
+        <p class="sub">Fields marked with <span class="req">*</span> are required. We use these details only to process your service application. You will receive a reference number on the next screen — keep it safe.</p>
+
+        <form id="applyForm" novalidate>
+          <div class="f-grid">
+            <div class="field">
+              <label for="full_name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="full_name" name="full_name" placeholder="Juan Dela Cruz" pattern="[A-Za-zÀ-ÖØ-öø-ÿ' .\-]{3,}" title="Letters, spaces, apostrophes, hyphens, and periods; minimum 3 characters" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="contact_no">Contact number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="contact_no" name="contact_no" placeholder="09XXXXXXXXX" pattern="09[0-9]{9}" title="11 digits starting with 09" inputmode="numeric" autocomplete="tel-national" maxlength="11" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="name@email.com" autocomplete="email" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="birthdate">Birthdate <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="birthdate" name="birthdate" min="1900-01-01" autocomplete="bday" required>
+            </div>
+            <div class="field full">
+              <label for="address">Installation address <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="address" name="address" placeholder="Street, Barangay, City..." maxlength="255" autocomplete="street-address" required></textarea>
+              <span class="hint">Include the street, barangay, and municipality so the installation team can find your location.</span>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Choose your monthly plan <span class="req" aria-hidden="true">*</span></legend>
+            <div class="plan-opts">
+              <label class="plan-opt">
+                <input type="radio" name="service_plan" value="fiber-internet-900" required>
+                <strong>Fiber Internet 900</strong>
+                <span>For busy homes, online learning, and streaming.</span>
+                <em>₱900 <small>/ month</small></em>
+              </label>
+              <label class="plan-opt">
+                <input type="radio" name="service_plan" value="postpaid-plan-1100" required>
+                <strong>Postpaid Plan 1100</strong>
+                <span>For households with more connected devices.</span>
+                <em>₱1,100 <small>/ month</small></em>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <a class="btn btn-ghost" href="index.html">Cancel</a>
+            <button class="btn btn-primary btn-lg" type="submit">Submit application →</button>
+          </div>
+        </form>
+
+        <div id="applyDone" class="done" hidden role="status" aria-live="polite">
+          <span class="eyebrow">Application received</span>
+          <h2 style="margin-top:8px">Keep your reference number</h2>
+          <div><span class="ref" id="doneReference">ACC-2026-00000</span></div>
+          <p id="sentNote">One last step: send your application to SpeedFast. This page opens your email app with everything pre-filled — just press <strong>Send</strong>. Our team will review your request and contact you about the next steps.</p>
+          <div class="row">
+            <a class="btn btn-primary btn-lg" id="sendEmailBtn" href="mailto:speedfastbindoy@gmail.com">Send application via email →</a>
+            <button class="btn btn-ghost btn-lg" type="button" id="copyBtn">Copy application details</button>
+          </div>
+          <p style="font-size:12px">No email app? Copy the details and email them to <a href="mailto:speedfastbindoy@gmail.com">speedfastbindoy@gmail.com</a>, or call/text <a href="tel:+639929587735">09929587735</a> with your reference number. You can also <a href="track.html">track this application</a> on this device.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div>
+      <a class="ftr-brand" href="index.html" aria-label="RaySirPay home">
+        <span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 5.8 13h5.1l-.5 8.5L18.5 10h-5.2l-.1-7.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">RaySirPay</span><span class="brand-sub">SpeedFast Bindoy</span></span>
+      </a>
+      <p class="ftr-about">A simpler way to manage internet subscriptions, monthly billing, and payment records.</p>
+      <div class="ftr-contact">
+        <a href="mailto:speedfastbindoy@gmail.com">speedfastbindoy@gmail.com</a>
+        <a href="tel:+639929587735">09929587735</a>
+        <span>Monday to Saturday, 8:00 AM - 5:00 PM</span>
+      </div>
+    </div>
+    <nav aria-label="Footer: explore">
+      <h3>Explore</h3>
+      <a href="index.html#plans">Internet plans</a>
+      <a href="track.html">Track application</a>
+      <a href="index.html#how">How it works</a>
+    </nav>
+    <nav aria-label="Footer: account">
+      <h3>Account</h3>
+      <a href="apply.html">Apply for service</a>
+      <a href="track.html">Track application</a>
+      <a href="mailto:speedfastbindoy@gmail.com">Contact us</a>
+    </nav>
+  </div>
+  <div class="ftr-bottom">
+    <span>© 2026 SpeedFast Bindoy. All rights reserved.</span>
+    <span>Reliable connection. Clear transactions.</span>
+  </div>
+</footer>
+</body>
+</html>
